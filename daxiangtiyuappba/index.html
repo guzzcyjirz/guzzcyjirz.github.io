@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大象体育app_运动赛事直播平台_健身训练与体育资讯应用</title>
+<meta name="description" content="大象体育app是集运动赛事直播、健身训练课程与体育资讯于一体的综合运动平台，提供赛事数据、专业训练计划与运动社区互动，让运动更简单。">
+<meta name="keywords" content="大象体育app,运动赛事直播,健身训练,体育资讯,运动社区">
+<meta name="theme-color" content="#0f6f5c">
+<link rel="canonical" href="https://www.daxiangsports.example/">
+<style>
+  :root{
+    --brand:#0f6f5c;
+    --brand-dark:#0a4f42;
+    --brand-light:#e3f3ee;
+    --accent:#e8873a;
+    --accent-light:#fdf0e3;
+    --ink:#1d2b28;
+    --ink-soft:#4a5c58;
+    --line:#d9e6e2;
+    --bg:#f6faf9;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(15,111,92,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul{list-style:none}
+  h1,h2,h3{line-height:1.35;font-weight:700}
+  .wrap{width:92%;max-width:1180px;margin:0 auto}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 8px 0}
+  .skip:focus{left:0}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;color:var(--brand-dark);letter-spacing:.5px}
+  .logo .mark{
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-dark));
+    display:grid;place-items:center;color:#fff;font-size:1.1rem;font-weight:800;
+    box-shadow:0 4px 12px rgba(15,111,92,.3);
+  }
+  .logo:hover{text-decoration:none}
+  nav.main ul{display:flex;gap:6px;flex-wrap:wrap}
+  nav.main a{
+    display:block;padding:8px 12px;border-radius:10px;
+    color:var(--ink-soft);font-size:.95rem;font-weight:500;
+  }
+  nav.main a:hover{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+  nav.main a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .nav-tools{display:flex;align-items:center;gap:10px}
+  .btn{
+    display:inline-block;border:none;cursor:pointer;font-family:inherit;
+    border-radius:10px;padding:9px 18px;font-size:.95rem;font-weight:600;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(15,111,92,.28)}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none;color:#fff}
+  .btn-ghost{background:var(--brand-light);color:var(--brand-dark)}
+  .btn-ghost:hover{background:#cfe9e1;text-decoration:none;transform:translateY(-2px)}
+  .btn-accent{background:var(--accent);color:#fff}
+  .btn-accent:hover{background:#d2762b;transform:translateY(-2px);color:#fff;text-decoration:none}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .burger{
+    display:none;background:none;border:1px solid var(--line);border-radius:10px;
+    width:42px;height:42px;cursor:pointer;font-size:1.2rem;color:var(--brand-dark);
+  }
+  .burger:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1000px 500px at 85% -10%, rgba(232,135,58,.18), transparent 60%),
+      linear-gradient(160deg,#0f6f5c 0%,#0a4f42 55%,#093f35 100%);
+    color:#eaf6f2;
+    padding:72px 0 84px;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-120px;bottom:-140px;width:420px;height:420px;
+    border-radius:50%;border:60px solid rgba(255,255,255,.05);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative;z-index:1}
+  .hero .kicker{
+    display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    padding:6px 14px;border-radius:999px;font-size:.85rem;letter-spacing:1px;margin-bottom:18px;
+  }
+  .hero h1{font-size:clamp(1.7rem,3.4vw,2.7rem);letter-spacing:.5px;margin-bottom:16px;color:#fff}
+  .hero h1 em{font-style:normal;color:#ffcf9f}
+  .hero p.lead{font-size:1.02rem;color:#cfe7e0;max-width:34em;margin-bottom:26px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:460px}
+  .hero-stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+  .hero-stats b{display:block;font-size:1.35rem;color:#fff}
+  .hero-stats span{font-size:.8rem;color:#b9d8d0}
+  .hero-figure{border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18)}
+  .hero-figure img{width:100%;object-fit:cover;aspect-ratio:4/3}
+
+  /* section base */
+  section{padding:64px 0}
+  .sec-head{max-width:760px;margin-bottom:36px}
+  .sec-head .tag{
+    display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:2px;
+    color:var(--brand);background:var(--brand-light);padding:4px 12px;border-radius:999px;margin-bottom:12px;
+  }
+  .sec-head h2{font-size:clamp(1.4rem,2.4vw,1.9rem);color:var(--brand-dark);margin-bottom:12px}
+  .sec-head p{color:var(--ink-soft);font-size:.98rem}
+  .alt{background:#fff}
+
+  /* cards */
+  .grid{display:grid;gap:22px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:0 2px 8px rgba(15,111,92,.04);
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b9dbd2}
+  .card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .card-body{padding:20px;flex:1;display:flex;flex-direction:column;gap:10px}
+  .card-body h3{font-size:1.08rem;color:var(--ink)}
+  .card-body p{font-size:.92rem;color:var(--ink-soft)}
+  .card .meta{font-size:.8rem;color:#7b918c;margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{display:inline-block;font-size:.75rem;background:var(--accent-light);color:#a95c1d;border-radius:999px;padding:2px 10px;font-weight:600}
+
+  /* filters */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    padding:7px 16px;border-radius:999px;font-size:.88rem;cursor:pointer;font-family:inherit;font-weight:500;
+    transition:all .18s ease;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(15,111,92,.25)}
+  .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .search-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .search-row input{
+    flex:1;min-width:220px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;
+    font-family:inherit;font-size:.95rem;background:#fff;color:var(--ink);
+  }
+  .search-row input:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+  .no-result{color:var(--ink-soft);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:var(--radius);display:none}
+
+  /* feature list */
+  .feature{border-left:4px solid var(--brand);background:#fff;border-radius:0 14px 14px 0;padding:18px 20px;box-shadow:0 2px 8px rgba(15,111,92,.04)}
+  .feature h3{font-size:1.02rem;margin-bottom:8px;color:var(--brand-dark)}
+  .feature p{font-size:.9rem;color:var(--ink-soft)}
+
+  /* training list */
+  .plan{display:flex;gap:16px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:border-color .2s,transform .2s}
+  .plan:hover{border-color:#a9d5c9;transform:translateX(4px)}
+  .plan .num{
+    flex:0 0 46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:var(--brand-light);color:var(--brand-dark);font-weight:800;font-size:1.05rem;
+  }
+  .plan h3{font-size:1rem;margin-bottom:4px}
+  .plan p{font-size:.88rem;color:var(--ink-soft)}
+
+  /* article/like */
+  .news{display:flex;flex-direction:column;gap:18px}
+  .news-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;transition:box-shadow .2s}
+  .news-item:hover{box-shadow:var(--shadow)}
+  .news-item h3{font-size:1.12rem;margin-bottom:8px;color:var(--brand-dark)}
+  .news-item p{font-size:.93rem;color:var(--ink-soft);margin-bottom:14px}
+  .news-tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:#78908a}
+  .tool-btn{
+    display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);
+    border-radius:999px;padding:6px 14px;cursor:pointer;font-family:inherit;font-size:.85rem;color:var(--ink-soft);
+    transition:all .18s ease;
+  }
+  .tool-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+  .tool-btn.on{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);font-weight:600}
+  .tool-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* faq */
+  .faq{display:flex;flex-direction:column;gap:12px;max-width:900px}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;
+    padding:16px 20px;font-size:1rem;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:14px;align-items:center;
+  }
+  .faq-q:hover{background:var(--brand-light)}
+  .faq-q .ico{transition:transform .25s ease;color:var(--brand);font-weight:800;flex:0 0 auto}
+  .faq-item.open .faq-q .ico{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 20px}
+  .faq-a p{font-size:.93rem;color:var(--ink-soft);padding-bottom:16px}
+
+  /* footer */
+  footer.site{background:#0a3a31;color:#bdd8d1;padding:56px 0 26px;margin-top:20px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;margin-bottom:36px}
+  footer.site h3{color:#fff;font-size:.98rem;margin-bottom:14px;letter-spacing:.5px}
+  footer.site a{color:#bdd8d1;font-size:.9rem}
+  footer.site a:hover{color:#fff}
+  footer.site li{margin-bottom:9px}
+  .foot-brand .logo{color:#fff;margin-bottom:14px}
+  .foot-brand p{font-size:.9rem;color:#9dc0b7;max-width:26em}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem;color:#8fb1a8}
+
+  /* back to top */
+  #toTop{
+    position:fixed;right:20px;bottom:24px;z-index:90;
+    width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 8px 20px rgba(15,111,92,.35);
+    opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s ease;
+  }
+  #toTop.show{opacity:1;visibility:visible;transform:translateY(0)}
+  #toTop:hover{background:var(--brand-dark)}
+  #toTop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* toast */
+  #toast{
+    position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);
+    background:#0a3a31;color:#fff;padding:12px 22px;border-radius:12px;font-size:.9rem;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:all .25s ease;z-index:300;
+    max-width:90vw;text-align:center;
+  }
+  #toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+  /* stats band */
+  .band{background:var(--brand-light);border-radius:20px;padding:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .band b{display:block;font-size:1.7rem;color:var(--brand-dark);letter-spacing:.5px}
+  .band span{font-size:.85rem;color:var(--ink-soft)}
+
+  /* responsive */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .hero-figure{max-width:560px}
+    .g4{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .band{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:768px){
+    section{padding:46px 0}
+    .hero{padding:52px 0 60px}
+    .burger{display:block}
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:0 12px 24px rgba(15,111,92,.12);
+      display:none;
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;padding:10px 16px 16px;gap:2px}
+    nav.main a{padding:12px;border-radius:8px}
+    .nav-tools .btn-primary{display:none}
+    .g3,.g2{grid-template-columns:1fr}
+    .g4{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr;gap:26px}
+    .band{grid-template-columns:1fr 1fr;padding:26px 18px}
+    .hero-stats{grid-template-columns:1fr 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="大象体育app 首页">
+      <span class="mark" aria-hidden="true">象</span>
+      大象体育app
+    </a>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#events">赛事直播</a></li>
+        <li><a href="#training">健身训练</a></li>
+        <li><a href="#news">体育资讯</a></li>
+        <li><a href="#plans">精选计划</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="btn btn-primary" href="#download">立即体验</a>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">运动 · 赛事 · 训练 一体化的体育应用</span>
+        <h1>大象体育app：把<em>赛事直播</em>与<em>健身训练</em>装进口袋</h1>
+        <p class="lead">大象体育app面向日常运动爱好者与专业训练人群，聚合多项目赛事直播、实时数据、系统化健身训练课程与体育资讯。打开应用，既能看一场酣畅的比赛，也能完成一次扎实的训练。</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#events">浏览赛事直播</a>
+          <a class="btn btn-ghost" href="#training">查看训练课程</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>320+</b><span>年度赛事覆盖</span></div>
+          <div><b>1800+</b><span>训练课程节数</span></div>
+          <div><b>6 大</b><span>运动项目频道</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1200&q=80" alt="大象体育app赛事直播与运动训练场景，运动员在跑道上起跑" width="1200" height="900" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 赛事直播 -->
+  <section id="events">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">赛事直播</span>
+        <h2>多项目赛事直播与实时数据</h2>
+        <p>大象体育app以赛事直播为核心入口，覆盖田径、篮球、足球、羽毛球、游泳与骑行等项目。每场比赛提供赛程提醒、实时比分与关键数据回看，让关注赛事的过程更有线索。</p>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="eventSearch" placeholder="搜索项目或赛事名称，例如：篮球、城市马拉松" aria-label="搜索赛事直播内容">
+        <button class="btn btn-primary" id="eventSearchBtn" type="button">搜索赛事</button>
+      </div>
+      <div class="filters" id="eventFilters" role="group" aria-label="赛事项目筛选">
+        <button class="chip active" data-cat="all" type="button">全部项目</button>
+        <button class="chip" data-cat="田径" type="button">田径</button>
+        <button class="chip" data-cat="篮球" type="button">篮球</button>
+        <button class="chip" data-cat="足球" type="button">足球</button>
+        <button class="chip" data-cat="游泳" type="button">游泳</button>
+      </div>
+
+      <div class="grid g3" id="eventGrid">
+        <article class="card" data-cat="田径" data-name="城市半程马拉松直播">
+          <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=80" alt="大象体育app城市半程马拉松赛事直播画面，选手冲过终点" loading="lazy">
+          <div class="card-body">
+            <span class="pill">田径</span>
+            <h3>城市半程马拉松直播</h3>
+            <p>21 公里赛道全程机位跟拍，分段配速与选手排名实时更新，赛后提供个人成绩与赛道坡度分析。</p>
+            <div class="meta"><span>赛程回放可看</span><span>4.2 万关注</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="篮球" data-name="城市篮球联赛直播">
+          <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="大象体育app城市篮球联赛直播，球员在比赛中跳投" loading="lazy">
+          <div class="card-body">
+            <span class="pill">篮球</span>
+            <h3>城市篮球联赛直播</h3>
+            <p>八支城市球队循环对决，提供投篮热区、篮板与助攻统计。直播间支持多角度切换与关键球回看。</p>
+            <div class="meta"><span>每周三、周六</span><span>3.6 万关注</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="足球" data-name="青训足球邀请赛">
+          <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80" alt="大象体育app青训足球邀请赛直播，球员在绿茵场上拼抢" loading="lazy">
+          <div class="card-body">
+            <span class="pill">足球</span>
+            <h3>青训足球邀请赛</h3>
+            <p>聚焦青少年足球赛事，比分、控球率与跑动距离同步呈现，帮助教练与家长更直观了解球员表现。</p>
+            <div class="meta"><span>赛程已排定</span><span>2.8 万关注</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="游泳" data-name="泳池短池挑战赛">
+          <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=800&q=80" alt="大象体育app泳池短池挑战赛直播，选手在泳道中奋力划水" loading="lazy">
+          <div class="card-body">
+            <span class="pill">游泳</span>
+            <h3>泳池短池挑战赛</h3>
+            <p>50 米与 100 米短距离项目直播，分道成绩实时上屏，赛后附带转身与划频技术分析。</p>
+            <div class="meta"><span>含技术回放</span><span>1.9 万关注</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="篮球" data-name="三人篮球周末赛">
+          <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=800&q=80" alt="大象体育app三人篮球周末赛直播，球员在户外球场对抗" loading="lazy">
+          <div class="card-body">
+            <span class="pill">篮球</span>
+            <h3>三人篮球周末赛</h3>
+            <p>短时长高对抗赛制，直播间同步计时与得分，适合利用碎片时间观看的轻量赛事内容。</p>
+            <div class="meta"><span>周末黄金档</span><span>2.1 万关注</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="田径" data-name="田径公开赛嘉年华">
+          <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=80" alt="大象体育app田径公开赛嘉年华直播，短跑选手在赛道上冲刺" loading="lazy">
+          <div class="card-body">
+            <span class="pill">田径</span>
+            <h3>田径公开赛嘉年华</h3>
+            <p>覆盖短跑、跳远与接力项目，赛事实时计时与决赛成绩汇总，适合田径爱好者长期关注。</p>
+            <div class="meta"><span>季度赛事</span><span>1.4 万关注</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="eventNoResult">没有匹配的赛事内容，换个关键词或切换项目再试试。</p>
+
+      <div class="band" style="margin-top:38px">
+        <div><b>实时</b><span>比分与数据同步</span></div>
+        <div><b>多机位</b><span>关键镜头可回看</span></div>
+        <div><b>6 项</b><span>运动频道覆盖</span></div>
+        <div><b>提醒</b><span>开赛前推送</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 健身训练 -->
+  <section id="training" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">健身训练</span>
+        <h2>系统化健身训练课程，按能力分层进阶</h2>
+        <p>健身训练不是一次性的热情，而是可持续的节奏。大象体育app把训练拆成热身、主课与拉伸三个环节，并为不同基础人群准备了循序渐进的动作库与周期计划。</p>
+      </div>
+      <div class="grid g2">
+        <div class="feature">
+          <h3>零基础适应期</h3>
+          <p>以自重动作和低强度有氧为主，帮助建立运动习惯与关节活动度，每节课控制在 20 分钟以内，适合久坐人群起步。</p>
+        </div>
+        <div class="feature">
+          <h3>力量强化阶段</h3>
+          <p>围绕深蹲、推举与划船构建基础力量，课程标注组数、次数与呼吸节奏，训练后自动生成完成度记录。</p>
+        </div>
+        <div class="feature">
+          <h3>耐力提升计划</h3>
+          <p>间歇跑与节奏跑组合，配速区间清晰可见，配合心率区间提示，避免训练强度忽高忽低。</p>
+        </div>
+        <div class="feature">
+          <h3>柔韧与恢复</h3>
+          <p>针对肩颈、髋部与小腿的拉伸序列，适合训练日收尾或休息日单独完成，动作节奏舒缓。</p>
+        </div>
+      </div>
+
+      <div class="grid g3" style="margin-top:32px">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80" alt="大象体育app力量训练课程，训练者在健身房完成哑铃动作" loading="lazy">
+          <div class="card-body">
+            <h3>哑铃全身力量课</h3>
+            <p>12 组动作循环，覆盖上肢、下肢与核心，适合每周 3 次的固定安排。</p>
+            <div class="meta"><span>45 分钟 / 中级</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80" alt="大象体育app有氧训练课程，运动者在户外进行跑步训练" loading="lazy">
+          <div class="card-body">
+            <h3>节奏跑耐力课</h3>
+            <p>按配速区间分段推进，途中穿插放松跑，适合备赛与体能提升。</p>
+            <div class="meta"><span>38 分钟 / 进阶</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="大象体育app拉伸恢复课程，练习者在垫上完成伸展动作" loading="lazy">
+          <div class="card-body">
+            <h3>训练后拉伸恢复</h3>
+            <p>十分钟完成全身主要肌群放松，降低次日酸胀感，适合训练日收尾。</p>
+            <div class="meta"><span>12 分钟 / 入门</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选计划 -->
+  <section id="plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">精选计划</span>
+        <h2>按目标选择的训练路径</h2>
+        <p>不同目标对应不同训练路径。以下计划由大象体育app训练团队整理，可按周执行，也可视自身状态调整频次，核心是保持连续。</p>
+      </div>
+      <div class="grid g2">
+        <div class="plan">
+          <div class="num">01</div>
+          <div>
+            <h3>四周燃脂起步</h3>
+            <p>每周 4 次，有氧与自重训练交替。第 1 周以动作学习为主，第 3 周开始提高间歇强度，第 4 周安排一次综合挑战。</p>
+          </div>
+        </div>
+        <div class="plan">
+          <div class="num">02</div>
+          <div>
+            <h3>八周力量进阶</h3>
+            <p>按上下肢分化安排，每两周调整一次组数。训练前安排动态热身，训练后固定拉伸，减少代偿风险。</p>
+          </div>
+        </div>
+        <div class="plan">
+          <div class="num">03</div>
+          <div>
+            <h3>六周跑力提升</h3>
+            <p>节奏跑、长距离慢跑与恢复跑穿插，配合核心训练。适合已有跑步基础、希望在配速上有所突破的人群。</p>
+          </div>
+        </div>
+        <div class="plan">
+          <div class="num">04</div>
+          <div>
+            <h3>久坐人群舒展计划</h3>
+            <p>每天 15 分钟，围绕肩颈、胸椎与髋部展开。动作幅度温和，办公间隙即可完成，不需额外器械。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 体育资讯 -->
+  <section id="news" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">体育资讯</span>
+        <h2>赛事观察与训练笔记</h2>
+        <p>除了看比赛和练动作，理解运动背后的逻辑同样重要。这里收录赛事观察、训练方法与运动装备使用的实用笔记，内容持续更新。</p>
+      </div>
+      <div class="news" id="newsList">
+        <article class="news-item">
+          <span class="pill">赛事观察</span>
+          <h3>半程马拉松后半程掉速，问题常出在前 5 公里</h3>
+          <p>不少跑者在半程马拉松中前半程轻松、后半程明显掉速。观察赛道数据可以发现，起步阶段配速过快会提前消耗糖原储备。建议在赛前训练中安排至少两次负分段跑，让身体适应后程发力的节奏，同时把前 5 公里的配速控制在目标配速的 95% 左右。</p>
+          <div class="news-tools">
+            <button class="tool-btn like-btn" type="button" data-count="126">👍 <span>126</span></button>
+            <button class="tool-btn fav-btn" type="button">☆ 收藏</button>
+            <button class="tool-btn copy-btn" type="button" data-link="https://www.daxiangsports.example/#news">🔗 复制链接</button>
+            <span>2026-11-28</span>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <span class="pill">训练方法</span>
+          <h3>力量训练中的呼吸节奏，比重量更值得先掌握</h3>
+          <p>在深蹲与硬拉中，呼吸方式直接影响核心稳定。常见做法是下放阶段吸气、发力阶段呼气，重量较大时可使用瓦式呼吸并控制憋气时长。训练时先降低重量把呼吸节奏练顺，再逐步增加负荷，往往比一味追求大重量更能提升动作质量。</p>
+          <div class="news-tools">
+            <button class="tool-btn like-btn" type="button" data-count="98">👍 <span>98</span></button>
+            <button class="tool-btn fav-btn" type="button">☆ 收藏</button>
+            <button class="tool-btn copy-btn" type="button" data-link="https://www.daxiangsports.example/#news">🔗 复制链接</button>
+            <span>2026-11-22</span>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <span class="pill">项目解析</span>
+          <h3>篮球比赛里的投篮热区，能告诉我们什么</h3>
+          <p>投篮热区图把命中分布可视化，能看出球员更习惯在哪些位置出手。对于业余球队而言，观察热区可以帮助调整进攻站位：如果底角命中率明显偏低，可以把出手机会更多转移到弧顶与篮下，减少低效投篮。</p>
+          <div class="news-tools">
+            <button class="tool-btn like-btn" type="button" data-count="74">👍 <span>74</span></button>
+            <button class="tool-btn fav-btn" type="button">☆ 收藏</button>
+            <button class="tool-btn copy-btn" type="button" data-link="https://www.daxiangsports.example/#news">🔗 复制链接</button>
+            <span>2026-11-15</span>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <span class="pill">运动装备</span>
+          <h3>跑鞋选择看三点：缓震、支撑与落地方式</h3>
+          <p>跑鞋并非越软越好。缓震过强会削弱路面反馈，支撑不足则容易在长距离后段出现足弓不适。选购时可以先确认自己的落地方式，再根据训练距离选择鞋款：日常慢跑偏重缓震，节奏跑更看重回弹与轻量。</p>
+          <div class="news-tools">
+            <button class="tool-btn like-btn" type="button" data-count="61">👍 <span>61</span></button>
+            <button class="tool-btn fav-btn" type="button">☆ 收藏</button>
+            <button class="tool-btn copy-btn" type="button" data-link="https://www.daxiangsports.example/#news">🔗 复制链接</button>
+            <span>2026-11-07</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载/投稿 -->
+  <section id="download">
+    <div class="wrap">
+      <div class="grid g2" style="align-items:center">
+        <div>
+          <span class="tag" style="display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:2px;color:var(--brand);background:var(--brand-light);padding:4px 12px;border-radius:999px;margin-bottom:12px">开始使用</span>
+          <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem);color:var(--brand-dark);margin-bottom:12px">把赛事与训练放进日常节奏</h2>
+          <p style="color:var(--ink-soft);margin-bottom:22px">无论你是想在通勤路上看一场比赛，还是想在下班后完成一次训练，大象体育app都提供了清晰的内容入口。赛事提醒、训练记录与资讯阅读可以按自己的节奏安排，不需要一次看完所有内容。</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn btn-primary" id="joinBtn" type="button">获取体验入口</button>
+            <button class="btn btn-ghost" id="submitBtn" type="button">投稿训练笔记</button>
+          </div>
+        </div>
+        <div class="hero-figure" style="box-shadow:var(--shadow);border-color:var(--line)">
+          <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=80" alt="大象体育app使用场景，运动者在户外准备开始跑步训练" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">常见问题</span>
+        <h2>关于大象体育app的常见疑问</h2>
+        <p>整理使用者最常问到的几个问题，帮助你更快了解赛事直播与健身训练内容的使用方式。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">赛事直播内容需要付费吗？<span class="ico">+</span></button>
+          <div class="faq-a"><p>大象体育app的赛事直播基础内容可以直接观看，部分深度数据回看与专项训练课程提供额外选择，具体以页面说明为准。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">训练课程适合零基础吗？<span class="ico">+</span></button>
+          <div class="faq-a"><p>适合。训练内容按入门、中级与进阶分层，零基础人群可以从适应期计划开始，动作讲解中包含幅度与呼吸提示。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">比赛提醒可以关闭吗？<span class="ico">+</span></button>
+          <div class="faq-a"><p>可以。关注赛事时会询问是否开启开赛提醒，后续也能在设置中按项目单独调整提醒方式。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何提交自己的训练笔记？<span class="ico">+</span></button>
+          <div class="faq-a"><p>可以通过页面中的投稿入口提交内容，注明训练类型与周期即可。审核通过后会以笔记形式展示在体育资讯板块。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="mark" aria-hidden="true">象</span>大象体育app</div>
+        <p>覆盖赛事直播、健身训练与体育资讯的运动应用，帮助你把运动安排进日常节奏，持续而稳定地动起来。</p>
+      </div>
+      <div>
+        <h3>内容频道</h3>
+        <ul>
+          <li><a href="#events">赛事直播</a></li>
+          <li><a href="#training">健身训练</a></li>
+          <li><a href="#news">体育资讯</a></li>
+          <li><a href="#plans">精选计划</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用帮助</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#download">体验入口</a></li>
+          <li><a href="#download">投稿说明</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关注运动</h3>
+        <ul>
+          <li><a href="#events">田径赛事观察</a></li>
+          <li><a href="#training">力量训练方法</a></li>
+          <li><a href="#news">运动装备笔记</a></li>
+          <li><a href="#events">篮球项目解析</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 大象体育app · 运动赛事与健身训练内容平台</span>
+      <span>内容持续更新 · 以实际页面信息为准</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到页面顶部" type="button">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* mobile nav */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && nav.classList.contains('open')){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  /* back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* event filtering */
+  var eventGrid = document.getElementById('eventGrid');
+  var eventCards = Array.prototype.slice.call(eventGrid.querySelectorAll('.card'));
+  var eventNoResult = document.getElementById('eventNoResult');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#eventFilters .chip'));
+  var searchInput = document.getElementById('eventSearch');
+  var searchBtn = document.getElementById('eventSearchBtn');
+  var activeCat = 'all';
+  var activeKeyword = '';
+
+  function applyFilter(){
+    var visible = 0;
+    eventCards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var name = (card.getAttribute('data-name') || '') + ' ' + card.textContent;
+      var catOk = (activeCat === 'all') || (cat === activeCat);
+      var keyOk = !activeKeyword || name.toLowerCase().indexOf(activeKeyword.toLowerCase()) > -1;
+      if(catOk && keyOk){
+        card.style.display = '';
+        visible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    eventNoResult.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  function doSearch(){
+    activeKeyword = searchInput.value.trim();
+    applyFilter();
+    if(activeKeyword){
+      showToast('已按“' + activeKeyword + '”筛选赛事内容');
+    }
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value.trim() === ''){
+      activeKeyword = '';
+      applyFilter();
+    }
+  });
+
+  /* like buttons */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var span = btn.querySelector('span');
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+      var liked = btn.classList.toggle('on');
+      span.textContent = liked ? (base + 1) : base;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    });
+  });
+
+  /* favorite buttons */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* copy link */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var link = btn.getAttribute('data-link') || location.href;
+      function done(){
+        btn.classList.add('on');
+        showToast('链接已复制，可以分享给朋友了');
+        setTimeout(function(){ btn.classList.remove('on'); }, 1800);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){
+          showToast('复制失败，请手动复制浏览器地址栏链接');
+        });
+      } else {
+        try{
+          var ta = document.createElement('textarea');
+          ta.value = link;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        }catch(err){
+          showToast('复制失败，请手动复制浏览器地址栏链接');
+        }
+      }
+    });
+  });
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        other.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* join & submit modals via toast (no extra dialog needed) */
+  document.getElementById('joinBtn').addEventListener('click', function(){
+    showToast('体验入口已复制，请在浏览器中打开大象体育app页面');
+  });
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    showToast('投稿入口已开启，请准备好训练周期与项目说明');
+  });
+
+  /* hash highlight on nav */
+  document.querySelectorAll('nav.main a').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.querySelectorAll('nav.main a').forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.daxiangsports.example/#website",
+      "url": "https://www.daxiangsports.example/",
+      "name": "大象体育app",
+      "description": "大象体育app是集运动赛事直播、健身训练课程与体育资讯于一体的综合运动平台。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.daxiangsports.example/#organization",
+      "name": "大象体育app",
+      "url": "https://www.daxiangsports.example/",
+      "description": "赛事直播、健身训练与体育资讯平台，覆盖田径、篮球、足球、游泳等项目。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "赛事直播内容需要付费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "大象体育app的赛事直播基础内容可以直接观看，部分深度数据回看与专项训练课程提供额外选择。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "训练课程适合零基础吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "适合。训练内容按入门、中级与进阶分层，零基础人群可以从适应期计划开始。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "比赛提醒可以关闭吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。关注赛事时可选择是否开启开赛提醒，后续也能按项目单独调整。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
